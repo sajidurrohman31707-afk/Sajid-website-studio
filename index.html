@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sajid Website Studio — Every Business. Every Design. One Platform.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111114',
+            card: '#18181b',
+            accent: '#6366f1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes reelScroll {
+      0% { transform: translateY(0%); }
+      50% { transform: translateY(-42%); }
+      100% { transform: translateY(0%); }
+    }
+    .reel-playing {
+      animation: reelScroll 14s ease-in-out infinite;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 rounded-full bg-zinc-900 border border-indigo-500/40 px-5 py-2.5 text-sm font-medium text-white shadow-2xl">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('marketplace')">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/20">
+          <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-tight text-white sm:text-base leading-none">SAJID WEBSITE STUDIO</h1>
+          <p class="text-[10px] text-zinc-400 tracking-wide mt-0.5 hidden sm:block">Every Business. Every Design. One Platform.</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button onclick="switchView('marketplace')" id="nav-marketplace" class="nav-btn rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm bg-indigo-600 text-white">Marketplace</button>
+        <button onclick="switchView('customizer')" id="nav-customizer" class="nav-btn rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm text-zinc-400 hover:text-white hover:bg-white/5">Live Studio</button>
+        <button onclick="switchView('projects')" id="nav-projects" class="nav-btn rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm text-zinc-400 hover:text-white hover:bg-white/5">Saved (<span id="saved-count">0</span>)</button>
+        <button onclick="switchView('admin')" id="nav-admin" class="nav-btn rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm text-zinc-400 hover:text-white hover:bg-white/5 hidden sm:inline-flex">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW: MARKETPLACE -->
+  <main id="view-marketplace" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Hero -->
+    <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-950/60 via-zinc-900 to-zinc-950 p-6 sm:p-12 mb-10">
+      <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-600/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-purple-600/15 blur-3xl"></div>
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-4">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          14 Categories • 16 Premium Templates
+        </span>
+        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+          Every Business. Every Design. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">One Platform.</span>
+        </h2>
+        <p class="mt-4 text-sm text-zinc-300 sm:text-base leading-relaxed">
+          Preview interactive website demos, customize colors, text, and themes live, and order directly via Instagram DM (<span class="font-semibold text-white ig-handle-display">@sajid._.sr</span>).
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button onclick="openOrderModal()" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-pink-600/20 hover:opacity-95 transition">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Order on Instagram DM
+          </button>
+          <button onclick="switchView('customizer')" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
+            Open Live Customizer
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="relative flex-1 max-w-md">
+        <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        <input id="search-input" type="text" oninput="renderTemplates()" placeholder="Search templates, categories, or themes..." class="w-full rounded-xl border border-white/10 bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills"></div>
+    </div>
+
+    <!-- Template Grid -->
+    <div id="template-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <!-- VIEW: LIVE CUSTOMIZER -->
+  <section id="view-customizer" class="hidden mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-zinc-900/90 p-3">
+      <div class="flex items-center gap-3">
+        <button onclick="switchView('marketplace')" class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10">← Back</button>
+        <div>
+          <h2 id="cust-template-title" class="text-sm font-bold text-white">Sajid SR Creator Hub</h2>
+          <p id="cust-template-cat" class="text-[11px] text-zinc-400">Creators & Media</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex rounded-lg border border-white/10 bg-zinc-950 p-0.5 text-xs">
+          <button onclick="setPreviewMode('desktop')" id="mode-desktop" class="mode-btn rounded-md px-2.5 py-1 font-medium bg-indigo-600 text-white">Desktop</button>
+          <button onclick="setPreviewMode('tablet')" id="mode-tablet" class="mode-btn rounded-md px-2.5 py-1 font-medium text-zinc-400">Tablet</button>
+          <button onclick="setPreviewMode('mobile')" id="mode-mobile" class="mode-btn rounded-md px-2.5 py-1 font-medium text-zinc-400">Mobile</button>
+        </div>
+        <button onclick="saveCurrentProject()" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10">Save</button>
+        <button onclick="openOrderModal()" class="rounded-lg bg-gradient-to-r from-pink-600 to-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-95">Order on Instagram DM</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Controls Panel -->
+      <div class="lg:col-span-4 rounded-2xl border border-white/10 bg-zinc-900 p-4 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Business / Brand Name</label>
+          <input id="inp-brand" type="text" oninput="updateLivePreview()" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Tagline / Headline</label>
+          <textarea id="inp-tagline" rows="2" oninput="updateLivePreview()" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Select Theme (10 Themes)</label>
+          <select id="inp-theme" onchange="applyThemePreset()" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Primary Color</label>
+            <input id="inp-primary" type="color" oninput="updateLivePreview()" class="h-10 w-full cursor-pointer rounded-lg border border-white/10 bg-zinc-950 p-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Secondary Color</label>
+            <input id="inp-secondary" type="color" oninput="updateLivePreview()" class="h-10 w-full cursor-pointer rounded-lg border border-white/10 bg-zinc-950 p-1" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Upload Local Hero Video (.mp4)</label>
+          <input type="file" accept="video/*" onchange="handleLocalVideoUpload(event)" class="block w-full text-xs text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-500" />
+        </div>
+        <div class="space-y-2 pt-2 border-t border-white/10">
+          <p class="text-xs font-semibold text-zinc-400">Visible Sections</p>
+          <label class="flex items-center gap-2 text-sm text-zinc-200"><input id="sec-services" type="checkbox" checked onchange="updateLivePreview()" class="rounded accent-indigo-500" /> Services & Products</label>
+          <label class="flex items-center gap-2 text-sm text-zinc-200"><input id="sec-about" type="checkbox" checked onchange="updateLivePreview()" class="rounded accent-indigo-500" /> About Us</label>
+        </div>
+      </div>
+
+      <!-- Live Preview Frame -->
+      <div class="lg:col-span-8 flex justify-center rounded-2xl border border-white/10 bg-zinc-950 p-3 sm:p-6 overflow-hidden">
+        <div id="preview-wrapper" class="w-full transition-all duration-300 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-zinc-900">
+          <div id="live-preview-content"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: SAVED PROJECTS -->
+  <section id="view-projects" class="hidden mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <h2 class="text-2xl font-bold text-white mb-6">Saved Projects</h2>
+    <div id="saved-projects-list" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <!-- VIEW: ADMIN DASHBOARD -->
+  <section id="view-admin" class="hidden mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div class="rounded-2xl border border-white/10 bg-zinc-900 p-6 space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-white">Studio Admin Settings (Local Mode)</h2>
+        <p class="text-xs text-zinc-400 mt-1">All orders route strictly to your Instagram DM. No public phone numbers are stored or displayed.</p>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Instagram Handle (without @)</label>
+        <input id="admin-ig-input" type="text" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+      </div>
+      <button onclick="saveAdminSettings()" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-500 transition">Save Handle</button>
+    </div>
+  </section>
+
+  <!-- DEMO REEL MODAL -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+        <div>
+          <h3 id="demo-title" class="text-base font-bold text-white">Template Demo</h3>
+          <p id="demo-subtitle" class="text-xs text-zinc-400">Category • Theme</p>
+        </div>
+        <button onclick="closeDemoModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-300 hover:bg-white/20">✕</button>
+      </div>
+
+      <div class="relative h-72 w-full overflow-hidden bg-zinc-950">
+        <video id="demo-video-el" class="hidden h-full w-full object-cover" controls autoplay loop muted playsinline></video>
+        <div id="demo-reel-container" class="p-5 reel-playing space-y-4"></div>
+        <label class="absolute top-3 right-3 cursor-pointer rounded-full bg-black/70 border border-white/20 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-black/90">
+          Upload .mp4
+          <input type="file" accept="video/*" class="hidden" onchange="handleDemoVideoUpload(event)" />
+        </label>
+        <button onclick="toggleReelPlay()" id="reel-toggle-btn" class="absolute bottom-3 left-3 rounded-full bg-black/70 border border-white/20 px-3 py-1 text-[11px] font-semibold text-white">Pause Reel</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p id="demo-desc" class="text-sm text-zinc-300"></p>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="useTemplateFromDemo()" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-500 transition">Use Template</button>
+          <button onclick="openOrderFromDemo()" class="rounded-xl bg-gradient-to-r from-pink-600 to-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:opacity-95 transition">Order on DM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM DM ORDER MODAL -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-zinc-900 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-pink-400">Instagram DM Order</span>
+          <h3 class="text-xl font-extrabold text-white mt-0.5">Order on Instagram DM</h3>
+        </div>
+        <button onclick="closeOrderModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-300 hover:bg-white/20">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5">
+        <span class="text-xs text-zinc-400">Send DM to:</span>
+        <span class="text-sm font-bold text-white ig-handle-display">@sajid._.sr</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-medium text-zinc-300">
+        <div class="rounded-lg border border-white/10 bg-white/5 p-2">1. Copy message</div>
+        <div class="rounded-lg border border-white/10 bg-white/5 p-2">2. Open DM</div>
+        <div class="rounded-lg border border-white/10 bg-white/5 p-2">3. Paste & send</div>
+      </div>
+
+      <div class="space-y-2.5">
+        <input id="order-name" type="text" oninput="updateOrderMessagePreview()" placeholder="Your Name (optional)" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+        <input id="order-notes" type="text" oninput="updateOrderMessagePreview()" placeholder="Extra requirements (logo, pages, etc.)..." class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+      </div>
+
+      <pre id="order-message-preview" class="whitespace-pre-wrap rounded-xl border border-white/10 bg-zinc-950 p-3.5 text-xs text-zinc-200 font-mono leading-relaxed"></pre>
+
+      <div class="space-y-2">
+        <button onclick="copyAndOpenInstagramDM()" class="w-full rounded-xl bg-gradient-to-r from-pink-600 to-indigo-600 py-3 text-sm font-bold text-white shadow-lg shadow-pink-600/20 hover:opacity-95 transition">
+          Copy Order Message & Open DM
+        </button>
+        <button onclick="openInstagramDMOnly()" class="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition">
+          Just Open DM (@sajid._.sr)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-white/10 bg-zinc-950 py-8 text-center">
+    <p class="text-xs text-zinc-400">© 2026 <span class="font-bold text-white">SAJID WEBSITE STUDIO</span> • Orders via Instagram DM <span class="text-indigo-400 font-semibold ig-handle-display">@sajid._.sr</span></p>
+  </footer>
+
+  <script>
+    const THEMES = {
+      'Dark Obsidian': { bg: '#09090b', surface: '#18181b', text: '#f4f4f5', muted: '#a1a1aa', primary: '#6366f1', secondary: '#f59e0b' },
+      'Liquid Glass': { bg: '#061224', surface: '#0f2544', text: '#f0f9ff', muted: '#93c5fd', primary: '#0ea5e9', secondary: '#a855f7' },
+      'Neon Cyberpunk': { bg: '#090214', surface: '#16072b', text: '#fdf4ff', muted: '#c084fc', primary: '#ec4899', secondary: '#22d3ee' },
+      'Warm Minimal': { bg: '#faf7f2', surface: '#ffffff', text: '#1c1917', muted: '#57534e', primary: '#d97706', secondary: '#15803d' },
+      'Emerald Pro': { bg: '#04120c', surface: '#0b261a', text: '#ecfdf5', muted: '#6ee7b7', primary: '#10b981', secondary: '#f59e0b' },
+      'Royal Indigo': { bg: '#0d0c22', surface: '#19173d', text: '#eef2ff', muted: '#a5b4fc', primary: '#818cf8', secondary: '#f472b6' },
+      'Crimson Studio': { bg: '#160709', surface: '#290d11', text: '#fff1f2', muted: '#fda4af', primary: '#e11d48', secondary: '#fb923c' },
+      'Slate Minimal': { bg: '#0f172a', surface: '#1e293b', text: '#f8fafc', muted: '#94a3b8', primary: '#38bdf8', secondary: '#818cf8' },
+      'Gold Luxury': { bg: '#0c0a09', surface: '#1c1917', text: '#fefce8', muted: '#d6d3d1', primary: '#eab308', secondary: '#f97316' },
+      'Clean Light': { bg: '#ffffff', surface: '#f4f4f5', text: '#09090b', muted: '#52525b', primary: '#4f46e5', secondary: '#0ea5e9' }
+    };
+
+    const TEMPLATES = [
+      { id: 1, name: 'Sajid SR Creator Hub', cat: 'Creators & Media', theme: 'Liquid Glass', desc: 'Liquid glass portfolio for creators, gaming reels, vlogs, and personal brand links.', services: [{t:'Portfolio Site', d:'Single-page creator hub hosted free.', p:'₹1,999'}, {t:'Pro Brand Site', d:'Custom domain & live theme switcher.', p:'₹3,999'}, {t:'Reel Editing', d:'High-retention cuts & motion.', p:'₹499'}] },
+      { id: 2, name: 'Rahman Mobile & Tech', cat: 'Retail & E-commerce', theme: 'Dark Obsidian', desc: 'Original mobile displays, fast chargers, tempered glass, and same-day repair rate card.', services: [{t:'Combo Display', d:'LCD + touch replacement with warranty.', p:'₹999'}, {t:'Tempered Glass', d:'9H edge-to-edge scratch shield.', p:'₹120'}, {t:'65W Charger', d:'GaN fast adapter with surge protection.', p:'₹799'}] },
+      { id: 3, name: 'AutoDrive Showroom', cat: 'Automotive', theme: 'Neon Cyberpunk', desc: 'High-impact car dealership & detailing showcase with service booking and specs cards.', services: [{t:'Ceramic Coating', d:'5-year gloss paint protection.', p:'₹12,999'}, {t:'Full Detailing', d:'Interior deep clean & polish.', p:'₹2,499'}, {t:'PPF Wrap', d:'Invisible stone-chip armor film.', p:'₹45,000'}] },
+      { id: 4, name: 'Artisan Roast Café', cat: 'Food & Hospitality', theme: 'Warm Minimal', desc: 'Cozy café menu, specialty coffee showcase, and instant table booking page.', services: [{t:'Signature Latte', d:'House-roasted Arabica espresso.', p:'₹199'}, {t:'Wood-Fired Pizza', d:'Fresh dough with artisan toppings.', p:'₹399'}, {t:'Combo Platter', d:'Coffee, dessert & brunch board.', p:'₹549'}] },
+      { id: 5, name: 'IronPulse Gym', cat: 'Fitness & Wellness', theme: 'Crimson Studio', desc: 'Modern gym landing page with membership plans, trainer profiles, and transformation gallery.', services: [{t:'Monthly Pass', d:'Full gym & cardio floor access.', p:'₹1,200'}, {t:'Personal Coach', d:'1-on-1 training & diet chart.', p:'₹4,500'}, {t:'Annual Pro', d:'12 months + steam & locker.', p:'₹9,999'}] },
+      { id: 6, name: 'CineGrip Rentals', cat: 'Film & Production', theme: 'Gold Luxury', desc: 'Camera grip setups, lighting gear, and cinema equipment rental catalog for shoots.', services: [{t:'Trailer Rig', d:'Low-loader moving car camera rig.', p:'₹15,000'}, {t:'Gimbals & Lenses', d:'Stabilizers and prime lens kits.', p:'₹4,500'}, {t:'Lighting Crew', d:'LED panels & on-set grip support.', p:'₹8,000'}] },
+      { id: 7, name: 'CarePoint Clinic', cat: 'Healthcare', theme: 'Emerald Pro', desc: 'Clean medical clinic portal with doctor slots, health packages, and appointment requests.', services: [{t:'Full Checkup', d:'Blood panel & doctor review.', p:'₹1,499'}, {t:'Dental Care', d:'Scaling, polishing & whitening.', p:'₹1,200'}, {t:'Consultation', d:'Same-day specialist booking.', p:'₹400'}] },
+      { id: 8, name: 'Skyline Estates', cat: 'Real Estate', theme: 'Slate Minimal', desc: 'Property listings, floor plans, virtual tours, and direct buyer inquiry flow.', services: [{t:'2BHK Flats', d:'Modern gated community homes.', p:'₹32L+'}, {t:'Villa Plots', d:'Approved residential plots.', p:'₹18L+'}, {t:'Commercial', d:'Main road retail shop spaces.', p:'₹25L+'}] },
+      { id: 9, name: 'EduSpark Academy', cat: 'Education', theme: 'Royal Indigo', desc: 'Coaching institute website with course batches, topper results, and demo class signup.', services: [{t:'Board Batch', d:'Class 10 & 12 complete prep.', p:'₹1,500/m'}, {t:'Tech Skills', d:'Web dev & editing bootcamp.', p:'₹3,999'}, {t:'Test Series', d:'Weekly mock exams & reports.', p:'₹499'}] },
+      { id: 10, name: 'LuxeGlow Salon', cat: 'Beauty & Spa', theme: 'Gold Luxury', desc: 'Bridal packages, grooming services, and instant appointment booking showcase.', services: [{t:'Bridal Package', d:'Full HD makeup & styling.', p:'₹9,999'}, {t:'Hair Spa', d:'Deep repair keratin treatment.', p:'₹1,199'}, {t:'Skin Glow', d:'Hydra facial & cleanup.', p:'₹899'}] },
+      { id: 11, name: 'WanderAssam Tours', cat: 'Travel & Tours', theme: 'Emerald Pro', desc: 'Holiday packages, cab rentals, and itinerary builder for Northeast India trips.', services: [{t:'Kaziranga Trip', d:'2N/3D safari & resort stay.', p:'₹6,999'}, {t:'Shillong Tour', d:'Waterfalls, lakes & local guide.', p:'₹5,499'}, {t:'Airport Cab', d:'24/7 reliable sedan & SUV.', p:'₹1,800'}] },
+      { id: 12, name: 'PrintCraft Studio', cat: 'Local Services', theme: 'Clean Light', desc: 'Passport photos, ID cards, banners, and document printing services online catalog.', services: [{t:'Passport Set', d:'Instant glossy 4x6 photo pack.', p:'₹50'}, {t:'Flex Banner', d:'HD outdoor shop signage print.', p:'₹25/sqft'}, {t:'Business Cards', d:'500 matte laminated cards.', p:'₹499'}] },
+      { id: 13, name: 'PixelForge SaaS', cat: 'Tech & Startups', theme: 'Liquid Glass', desc: 'Sleek SaaS landing page with pricing tiers, feature highlights, and waitlist capture.', services: [{t:'Starter Plan', d:'Core tools for solo builders.', p:'₹499/m'}, {t:'Growth Plan', d:'Team access & automation.', p:'₹1,499/m'}, {t:'Enterprise', d:'Dedicated support & API.', p:'Custom'}] },
+      { id: 14, name: 'EventVibe Planners', cat: 'Events & Weddings', theme: 'Crimson Studio', desc: 'Stage decor, catering, and photography showcase for weddings and celebrations.', services: [{t:'Stage Decor', d:'Floral & LED theme backdrop.', p:'₹25,000'}, {t:'Photography', d:'Candid + drone wedding reel.', p:'₹18,000'}, {t:'Full Event', d:'End-to-end wedding management.', p:'Custom'}] },
+      { id: 15, name: 'FreshBite Bakery', cat: 'Food & Hospitality', theme: 'Warm Minimal', desc: 'Custom birthday cakes, pastries, and instant DM order menu for local bakeries.', services: [{t:'Theme Cake', d:'1kg custom fondant cake.', p:'₹899'}, {t:'Pastry Box', d:'6 assorted gourmet slices.', p:'₹349'}, {t:'Cupcake Pack', d:'12 decorated party cupcakes.', p:'₹599'}] },
+      { id: 16, name: 'SecureNet CCTV', cat: 'Local Services', theme: 'Dark Obsidian', desc: 'CCTV camera installation, Wi-Fi router setup, and DVR/NVR security service packages.', services: [{t:'4-Cam Kit', d:'HD night-vision + DVR setup.', p:'₹9,999'}, {t:'IP Wi-Fi Cam', d:'Smart mobile live-view cam.', p:'₹2,499'}, {t:'Router Setup', d:'High-speed mesh installation.', p:'₹599'}] }
+    ];
+
+    let state = {
+      igHandle: localStorage.getItem('sws_ig_handle') || 'sajid._.sr',
+      selectedCategory: 'All',
+      activeTemplate: TEMPLATES[0],
+      previewMode: 'desktop',
+      localHeroVideo: null,
+      reelPlaying: true,
+      savedProjects: JSON.parse(localStorage.getItem('sws_saved_projects') || '[]')
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2400);
+    }
+
+    function syncIgHandleUI() {
+      document.querySelectorAll('.ig-handle-display').forEach(el => {
+        el.textContent = '@' + state.igHandle;
+      });
+      document.getElementById('admin-ig-input').value = state.igHandle;
+    }
+
+    function saveAdminSettings() {
+      const val = document.getElementById('admin-ig-input').value.trim().replace(/^@/, '');
+      if (!val) return showToast('Please enter a valid handle');
+      state.igHandle = val;
+      localStorage.setItem('sws_ig_handle', val);
+      syncIgHandleUI();
+      showToast('Instagram handle updated!');
+    }
+
+    function switchView(view) {
+      ['marketplace', 'customizer', 'projects', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        const btn = document.getElementById('nav-' + v);
+        if (btn) {
+          btn.className = 'nav-btn rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm ' +
+            (v === view ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white hover:bg-white/5') +
+            (v === 'admin' ? ' hidden sm:inline-flex' : '');
+        }
+      });
+      if (view === 'projects') renderSavedProjects();
+      if (view === 'customizer') loadTemplateIntoCustomizer(state.activeTemplate);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategoryPills() {
+      const cats = ['All', ...new Set(TEMPLATES.map(t => t.cat))];
+      document.getElementById('category-pills').innerHTML = cats.map(c => `
+        <button onclick="selectCategory('${c}')" class="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition border ${
+          state.selectedCategory === c
+            ? 'bg-indigo-600 text-white border-indigo-500'
+            : 'bg-zinc-900 text-zinc-400 border-white/10 hover:text-white'
+        }">${c}</button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryPills();
+      renderTemplates();
+    }
+
+    function renderTemplates() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const filtered = TEMPLATES.filter(t => {
+        const matchCat = state.selectedCategory === 'All' || t.cat === state.selectedCategory;
+        const matchQ = t.name.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q) || t.theme.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('template-grid').innerHTML = filtered.map(t => {
+        const th = THEMES[t.theme] || THEMES['Dark Obsidian'];
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col group transition hover:border-indigo-500/40">
+            <!-- CSS Mini-Mockup Cover (Zero broken images) -->
+            <div onclick="openDemoModal(${t.id})" class="relative h-48 cursor-pointer overflow-hidden p-4 flex flex-col justify-between" style="background: linear-gradient(135deg, ${th.bg}, ${th.surface});">
+              <div class="flex items-center justify-between z-10">
+                <span class="rounded-full bg-black/50 backdrop-blur px-2.5 py-1 text-[10px] font-semibold text-white border border-white/15">${t.cat}</span>
+                <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold border border-white/15" style="background:${th.primary}22; color:${th.text};">${t.theme}</span>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white shadow-xl group-hover:scale-110 transition">
+                  <svg class="h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <div class="z-10">
+                <div class="h-1.5 w-16 rounded-full mb-2" style="background:${th.primary}"></div>
+                <p class="text-base font-extrabold leading-tight" style="color:${th.text}">${t.name}</p>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-4">
+              <p class="text-xs text-zinc-400 leading-relaxed">${t.desc}</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openDemoModal(${t.id})" class="rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition">Watch Demo</button>
+                <button onclick="useTemplate(${t.id})" class="rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-500 transition">Use Template</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDemoModal(id) {
+      const t = TEMPLATES.find(x => x.id === id);
+      if (!t) return;
+      state.activeTemplate = t;
+      const th = THEMES[t.theme] || THEMES['Dark Obsidian'];
+      document.getElementById('demo-title').textContent = t.name;
+      document.getElementById('demo-subtitle').textContent = `${t.cat} • ${t.theme}`;
+      document.getElementById('demo-desc').textContent = t.desc;
+
+      const videoEl = document.getElementById('demo-video-el');
+      const reelEl = document.getElementById('demo-reel-container');
+      videoEl.classList.add('hidden');
+      reelEl.classList.remove('hidden');
+      reelEl.style.background = th.bg;
+      reelEl.style.color = th.text;
+      reelEl.innerHTML = `
+        <div class="rounded-xl p-4 border border-white/10" style="background:${th.surface}">
+          <span class="text-[10px] font-bold uppercase tracking-wider" style="color:${th.primary}">${t.cat}</span>
+          <h4 class="text-xl font-extrabold mt-1">${t.name}</h4>
+          <p class="text-xs opacity-80 mt-1">${t.desc}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          ${t.services.map(s => `
+            <div class="rounded-xl p-3 border border-white/10 flex items-center justify-between" style="background:${th.surface}">
+              <div>
+                <p class="text-xs font-bold">${s.t}</p>
+                <p class="text-[10px] opacity-70">${s.d}</p>
+              </div>
+              <span class="text-xs font-extrabold" style="color:${th.primary}">${s.p}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const modal = document.getElementById('demo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('demo-video-el').pause();
+    }
+
+    function handleDemoVideoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const videoEl = document.getElementById('demo-video-el');
+      document.getElementById('demo-reel-container').classList.add('hidden');
+      videoEl.src = url;
+      videoEl.classList.remove('hidden');
+      videoEl.play();
+      showToast('Local video loaded!');
+    }
+
+    function toggleReelPlay() {
+      state.reelPlaying = !state.reelPlaying;
+      const reel = document.getElementById('demo-reel-container');
+      reel.classList.toggle('reel-playing', state.reelPlaying);
+      document.getElementById('reel-toggle-btn').textContent = state.reelPlaying ? 'Pause Reel' : 'Play Reel';
+    }
+
+    function useTemplate(id) {
+      const t = TEMPLATES.find(x => x.id === id);
+      if (!t) return;
+      state.activeTemplate = t;
+      switchView('customizer');
+    }
+
+    function useTemplateFromDemo() {
+      closeDemoModal();
+      switchView('customizer');
+    }
+
+    function openOrderFromDemo() {
+      closeDemoModal();
+      openOrderModal();
+    }
+
+    function populateThemeSelect() {
+      document.getElementById('inp-theme').innerHTML = Object.keys(THEMES).map(name => `<option value="${name}">${name}</option>`).join('');
+    }
+
+    function loadTemplateIntoCustomizer(t) {
+      document.getElementById('cust-template-title').textContent = t.name;
+      document.getElementById('cust-template-cat').textContent = t.cat;
+      document.getElementById('inp-brand').value = t.name;
+      document.getElementById('inp-tagline').value = t.desc;
+      document.getElementById('inp-theme').value = t.theme;
+      const th = THEMES[t.theme] || THEMES['Dark Obsidian'];
+      document.getElementById('inp-primary').value = th.primary;
+      document.getElementById('inp-secondary').value = th.secondary;
+      updateLivePreview();
+    }
+
+    function applyThemePreset() {
+      const th = THEMES[document.getElementById('inp-theme').value];
+      if (!th) return;
+      document.getElementById('inp-primary').value = th.primary;
+      document.getElementById('inp-secondary').value = th.secondary;
+      updateLivePreview();
+    }
+
+    function handleLocalVideoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      state.localHeroVideo = URL.createObjectURL(file);
+      updateLivePreview();
+      showToast('Hero video updated!');
+    }
+
+    function setPreviewMode(mode) {
+      state.previewMode = mode;
+      ['desktop', 'tablet', 'mobile'].forEach(m => {
+        const btn = document.getElementById('mode-' + m);
+        btn.className = 'mode-btn rounded-md px-2.5 py-1 font-medium ' + (m === mode ? 'bg-indigo-600 text-white' : 'text-zinc-400');
+      });
+      const wrap = document.getElementById('preview-wrapper');
+      wrap.style.maxWidth = mode === 'mobile' ? '375px' : mode === 'tablet' ? '640px' : '100%';
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const brand = document.getElementById('inp-brand').value || state.activeTemplate.name;
+      const tagline = document.getElementById('inp-tagline').value || state.activeTemplate.desc;
+      const themeName = document.getElementById('inp-theme').value || state.activeTemplate.theme;
+      const th = THEMES[themeName] || THEMES['Dark Obsidian'];
+      const primary = document.getElementById('inp-primary').value || th.primary;
+      const secondary = document.getElementById('inp-secondary').value || th.secondary;
+      const showServices = document.getElementById('sec-services').checked;
+      const showAbout = document.getElementById('sec-about').checked;
+      const isNarrow = state.previewMode === 'mobile';
+
+      const heroMedia = state.localHeroVideo
+        ? `<video src="${state.localHeroVideo}" class="w-full h-44 object-cover rounded-xl mb-5 border border-white/10" autoplay loop muted playsinline controls></video>`
+        : '';
+
+      document.getElementById('live-preview-content').innerHTML = `
+        <div class="p-5 sm:p-8 min-h-[460px]" style="background:${th.bg}; color:${th.text};">
+          <div class="flex items-center justify-between border-b pb-4 mb-6" style="border-color:${th.muted}33">
+            <span class="font-extrabold text-sm sm:text-base">${brand}</span>
+            <button onclick="openOrderModal()" class="rounded-full px-3.5 py-1.5 text-[11px] font-bold text-white" style="background:${primary}">DM to Order</button>
+          </div>
+
+          <div class="text-center max-w-xl mx-auto mb-8">
+            ${heroMedia}
+            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">${brand}</h1>
+            <p class="text-xs sm:text-sm mb-5" style="color:${th.muted}">${tagline}</p>
+            <button onclick="openOrderModal()" class="rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg" style="background:${primary}">DM on Instagram</button>
+          </div>
+
+          ${showServices ? `
+            <div class="mb-8">
+              <h2 class="text-lg font-extrabold text-center mb-4">Services & Products</h2>
+              <div class="grid ${isNarrow ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'} gap-4">
+                ${state.activeTemplate.services.map(s => `
+                  <div class="rounded-2xl p-4 border flex flex-col justify-between gap-4" style="background:${th.surface}; border-color:${th.muted}26;">
+                    <div>
+                      <h3 class="text-sm font-bold mb-1">${s.t}</h3>
+                      <p class="text-xs leading-relaxed" style="color:${th.muted}">${s.d}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color:${th.muted}20;">
+                      <span class="text-sm font-extrabold" style="color:${primary}">${s.p}</span>
+                      <button onclick="openOrderModal()" class="rounded-full px-3 py-1 text-[11px] font-bold text-white shrink-0" style="background:${primary}">DM</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${showAbout ? `
+            <div class="rounded-2xl p-5 border" style="background:${th.surface}; border-color:${th.muted}26;">
+              <p class="text-[10px] font-bold uppercase tracking-widest mb-1.5" style="color:${secondary}">About Us</p>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color:${th.muted}">${brand} — ${tagline}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function saveCurrentProject() {
+      const proj = {
+        id: Date.now(),
+        templateId: state.activeTemplate.id,
+        brand: document.getElementById('inp-brand').value || state.activeTemplate.name,
+        cat: state.activeTemplate.cat,
+        theme: document.getElementById('inp-theme').value,
+        primary: document.getElementById('inp-primary').value,
+        secondary: document.getElementById('inp-secondary').value,
+        savedAt: new Date().toLocaleDateString()
+      };
+      state.savedProjects.unshift(proj);
+      localStorage.setItem('sws_saved_projects', JSON.stringify(state.savedProjects));
+      document.getElementById('saved-count').textContent = state.savedProjects.length;
+      showToast('Project saved locally!');
+    }
+
+    function renderSavedProjects() {
+      const list = document.getElementById('saved-projects-list');
+      if (!state.savedProjects.length) {
+        list.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-zinc-400">No saved projects yet. Customize a template and hit Save!</div>`;
+        return;
+      }
+      list.innerHTML = state.savedProjects.map(p => `
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">${p.brand}</h3>
+              <p class="text-xs text-zinc-400">${p.cat} • ${p.theme}</p>
+            </div>
+            <span class="text-[10px] text-zinc-500">${p.savedAt}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="reopenProject(${p.id})" class="flex-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-500">Edit</button>
+            <button onclick="deleteProject(${p.id})" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-red-500/20 hover:text-red-300">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reopenProject(id) {
+      const p = state.savedProjects.find(x => x.id === id);
+      if (!p) return;
+      const t = TEMPLATES.find(x => x.id === p.templateId) || TEMPLATES[0];
+      state.activeTemplate = t;
+      switchView('customizer');
+      document.getElementById('inp-brand').value = p.brand;
+      document.getElementById('inp-theme').value = p.theme;
+      document.getElementById('inp-primary').value = p.primary;
+      document.getElementById('inp-secondary').value = p.secondary;
+      updateLivePreview();
+    }
+
+    function deleteProject(id) {
+      state.savedProjects = state.savedProjects.filter(x => x.id !== id);
+      localStorage.setItem('sws_saved_projects', JSON.stringify(state.savedProjects));
+      document.getElementById('saved-count').textContent = state.savedProjects.length;
+      renderSavedProjects();
+      showToast('Project deleted');
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('order-name').value.trim();
+      const notes = document.getElementById('order-notes').value.trim();
+      const theme = document.getElementById('inp-theme').value || state.activeTemplate.theme;
+      const primary = document.getElementById('inp-primary').value || (THEMES[theme] ? THEMES[theme].primary : '#6366f1');
+      const secondary = document.getElementById('inp-secondary').value || (THEMES[theme] ? THEMES[theme].secondary : '#f59e0b');
+
+      return `Hello SAJID WEBSITE STUDIO (@${state.igHandle})!
+
+I want to order a website.${name ? `\nName: ${name}` : ''}
+Category: ${state.activeTemplate.cat}
+Template: ${state.activeTemplate.name}
+Theme: ${theme}
+Colors: ${primary} / ${secondary}
+Preview Mode: ${state.previewMode}${notes ? `\nRequirements: ${notes}` : ''}`;
+    }
+
+    function updateOrderMessagePreview() {
+      document.getElementById('order-message-preview').textContent = buildOrderMessage();
+    }
+
+    function openOrderModal() {
+      updateOrderMessagePreview();
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function getInstagramUrl() {
+      return ['https:', '', 'ig.me', 'm', state.igHandle].join('/');
+    }
+
+    async function copyAndOpenInstagramDM() {
+      const msg = buildOrderMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('Order message copied! Opening Instagram DM...');
+      setTimeout(() => {
+        window.open(getInstagramUrl(), '_blank', 'noopener,noreferrer');
+      }, 400);
+    }
+
+    function openInstagramDMOnly() {
+      window.open(getInstagramUrl(), '_blank', 'noopener,noreferrer');
+    }
+
+    // Initialize
+    document.getElementById('saved-count').textContent = state.savedProjects.length;
+    syncIgHandleUI();
+    populateThemeSelect();
+    renderCategoryPills();
+    renderTemplates();
+    loadTemplateIntoCustomizer(state.activeTemplate);
+  </script>
+</body>
+</html>
